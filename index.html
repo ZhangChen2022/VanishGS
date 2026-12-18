@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title>VanishGS: Dual-Path Modeling of Primitive Disappearance for Pruning 3D Gaussian Splatting | ICLR 2027</title>
+  <meta name="description" content="VanishGS ranks 3D Gaussians by the rendering distortion their removal would cause. Compare six scenes, explore pruning results and cite the ICLR 2027 paper.">
+  <meta name="citation_title" content="VanishGS: Dual-Path Modeling of Primitive Disappearance for Pruning 3D Gaussian Splatting">
+  <meta name="citation_author" content="Zhang Chen">
+  <meta name="citation_author" content="Mengting Yu">
+  <meta name="citation_author" content="Shuai Wan">
+  <meta name="citation_author" content="Fuzheng Yang">
+  <meta name="citation_author" content="Junhui Hou">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_pdf_url" content="assets/VanishGS.pdf">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/results.js"></script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/bicycle.js"></script>
+  <link rel="stylesheet" href="assets/pipeline.css">
+  <script defer src="assets/chapel-ranks.js"></script>
+  <script defer src="assets/pipeline.js"></script>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 11a8.6 8.6 0 1 1 1.6 6.1"/></symbol>
+  <symbol id="orbit" viewBox="0 0 24 24"><path d="M10 17C4 16.5 1 14.4 1 12s5-5 11-5 11 2.3 11 5c0 2.3-3 4.2-7 4.8M7 13l4 4-4 3"/><circle cx="12" cy="11" r="1.4"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 5h8v7c0 4-2 7-7 8v-3c2.3-.8 3.4-2 3.5-4H2zm12 0h8v7c0 4-2 7-7 8v-3c2.3-.8 3.4-2 3.5-4H14z"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+  <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="slider" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4m8-8 4 4-4 4"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</defs></svg>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="34" alt="">VanishGS</a>
+    <div id="links">
+      <a href="#demo">Demo</a><a href="#abstract">Overview</a><a href="#method">Method</a><a href="#experiments">Results</a><a href="#compression">Compression</a>
+    </div>
+    <a href="#cite" class="btn cite-link"><svg aria-hidden="true"><use href="#quote"/></svg> Cite</a>
+    <button id="menu-button" aria-label="Navigation" aria-controls="links" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap intro">
+      <div class="identity">
+        <div class="venue"><svg class="laurel" viewBox="0 0 20 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M16 22C6 20 3 10 8 4 4 12 8 19 16 21ZM8 6Q7 2 12 1Q12 5 8 6ZM6 10Q2 9 4 4Q7 7 6 10ZM6 14Q2 14 1 9Q5 10 6 14ZM8 18Q4 19 2 15Q6 14 8 18ZM12 21Q9 24 5 20Q9 19 12 21ZM7 11Q7 7 11 6Q11 9 7 11ZM8 15Q6 11 10 10Q11 13 8 15ZM11 18Q8 16 11 13Q13 15 11 18ZM15 20Q12 19 13 16Q16 16 15 20Z"/></svg> ICLR 2027 <svg class="laurel" viewBox="0 0 20 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M16 22C6 20 3 10 8 4 4 12 8 19 16 21ZM8 6Q7 2 12 1Q12 5 8 6ZM6 10Q2 9 4 4Q7 7 6 10ZM6 14Q2 14 1 9Q5 10 6 14ZM8 18Q4 19 2 15Q6 14 8 18ZM12 21Q9 24 5 20Q9 19 12 21ZM7 11Q7 7 11 6Q11 9 7 11ZM8 15Q6 11 10 10Q11 13 8 15ZM11 18Q8 16 11 13Q13 15 11 18ZM15 20Q12 19 13 16Q16 16 15 20Z"/></svg></div>
+        <h1>Vanish<span>GS</span><span class="subtitle"><span class="sr">: </span>Dual-Path Modeling of Primitive Disappearance for Pruning 3D Gaussian Splatting</span></h1>
+        <p class="authors"><span>Zhang Chen<sup>1,2</sup></span> <span>Mengting Yu<sup>1</sup></span> <span>Shuai Wan<sup>1,†</sup></span> <span>Fuzheng Yang<sup>3</sup></span> <span>Junhui Hou<sup>2,†</sup></span></p>
+        <div class="institutions">
+          <span title="School of Electronics and Information"><sup>1</sup>Northwestern Polytechnical University</span>
+          <span title="Department of Computer Science"><sup>2</sup>City University of Hong Kong</span>
+          <span title="School of Telecommunication Engineering"><sup>3</sup>Xidian University</span>
+          <span><sup>†</sup>Corresponding authors</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="assets/VanishGS.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#file"/></svg> Read paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn" href="#demo"><svg aria-hidden="true"><use href="#play"/></svg> Interactive demo</a>
+        </div>
+      </div>
+      <div class="sculpture">
+        <canvas id="bicycle" tabindex="0" role="img" aria-label="Illustrative 3D particle bicycle. Drag or use arrow keys to rotate."></canvas>
+        <div id="bike-controls" hidden>
+          <span><svg aria-hidden="true"><use href="#orbit"/></svg> Drag to rotate</span>
+          <button id="vanish" title="Disperse and reassemble the illustration"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h1v1H3zm0 4h1v1H3zm0 4h1v1H3zm5-8v.1M8 8v.1m0 4v.1m4-11v.1m2 5v.1m-2 5v.1" stroke-width="2"/></svg>Vanish</button>
+          <button id="motion" aria-label="Pause motion"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <button id="recenter" aria-label="Reset view" title="Reset view"><svg aria-hidden="true"><use href="#replay"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="demo" class="wrap">
+    <div class="scene-header">
+      <h2>Scene explorer</h2>
+      <span>90% pruning <i>·</i> 5,000 fine-tuning steps</span>
+    </div>
+    <div class="scenes" role="group" aria-label="Select scene">
+      <button data-scene="bicycle" aria-pressed="true">
+        <img src="assets/scenes/bicycle.webp" alt="" width="800" height="450"><span>Bicycle<svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+      <button data-scene="garden" aria-pressed="false">
+        <img src="assets/scenes/garden.webp" alt="" width="800" height="450"><span>Garden<svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+      <button data-scene="kitchen" aria-pressed="false">
+        <img src="assets/scenes/kitchen.webp" alt="" width="800" height="450"><span>Kitchen<svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+      <button data-scene="truck" aria-pressed="false">
+        <img src="assets/scenes/truck.webp" alt="" width="800" height="450"><span>Truck<svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+      <button data-scene="room" aria-pressed="false">
+        <img src="assets/scenes/room.webp" alt="" width="800" height="450"><span>Room<svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+      <button data-scene="stump" aria-pressed="false">
+        <img src="assets/scenes/stump.webp" alt="" width="800" height="450"><span>Stump<svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+    </div>
+    <noscript>Enable JavaScript for interactive comparisons. All results are available in the paper.</noscript>
+    <div class="viewer" id="viewer">
+      <div class="tools">
+        <h3 id="scene-title">Bicycle <small>Mip-NeRF 360</small></h3>
+        <label>Compare with <select id="method-select" aria-label="Comparison method">
+          <option value="lightgaussian">LightGaussian</option><option value="mesongs">MesonGS</option>
+          <option value="pup">PUP</option><option value="rap">RAP</option><option value="refine">REFINE</option>
+          <option value="eagles">EAGLES</option><option value="opacity">Opacity</option>
+        </select></label>
+      </div>
+      <div class="screen">
+        <video muted playsinline preload="none" aria-label="VanishGS render"></video>
+        <video muted playsinline preload="none" aria-label="Baseline render"></video>
+        <div class="tag left"></div><div class="tag right"></div>
+        <div class="divider"><svg aria-hidden="true"><use href="#slider"/></svg></div>
+        <input type="range" id="split" min="0" max="100" value="50" aria-label="Percentage of baseline visible">
+        <div id="video-status" role="status"></div>
+      </div>
+      <div class="transport">
+        <button id="playback" aria-label="Play videos"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <input type="range" min="0" max="10" step="0.01" value="0" id="seek" aria-label="Video position">
+        <select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
+        <button id="expand" aria-label="Toggle fullscreen"><svg aria-hidden="true"><use href="#icon-expand"/></svg></button>
+      </div>
+    </div>
+    <p class="caption">Drag the divider to compare synchronized views. Each label shows scene PSNR and PLY file size.</p>
+  </section>
+
+  <section class="wrap section overview" id="abstract">
+    <div class="split-head">
+      <div><div class="eyebrow">Overview</div><h2>What changes when a Gaussian vanishes?</h2></div>
+      <div class="prose">
+        <p>When a Gaussian disappears, the surface behind it becomes visible. If the two look similar, even a Gaussian that contributes strongly to a pixel can be inexpensive to remove.</p>
+        <p>VanishGS estimates how much the rendered image would change along two paths to disappearance. It removes the Gaussians with the smallest estimated effect first.</p>
+        <details><summary>Full abstract</summary><p>While 3D Gaussian Splatting (3DGS) enables high-quality real-time novel view synthesis, its reliance on millions of Gaussian primitives leads to substantial storage and computational overhead. Existing post-pruning methods typically estimate primitive importance from rendering contribution, heuristic attributes, or generic parameter sensitivity, which do not directly measure the rendering distortion caused by removing a Gaussian, potentially leading to inaccurate importance estimation. In this paper, we propose <b>VanishGS</b>, a post-pruning framework that estimates Gaussian importance by the rendering distortion induced by its disappearance. To capture this effect, we model Gaussian disappearance through two paths, <em>opacity dissolution</em> and <em>geometric collapse</em>, characterizing its rendering impact from both appearance and geometric perspectives. We estimate the directional distortion along these pruning perturbations using the Gauss–Newton matrix and efficiently approximate the required diagonal entries through randomized projections. By measuring the cost of removing each Gaussian, VanishGS provides an importance criterion that is better aligned with the pruning objective. Extensive experiments across multiple benchmarks and pruning ratios demonstrate that VanishGS consistently preserves higher rendering quality. Moreover, VanishGS can be integrated into existing post compression pipelines, further demonstrating its generality as a plug-and-play pruning strategy.</p></details>
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>90%</strong>Gaussians removed</div>
+      <div><strong>21.329 <small>dB</small></strong>Zero-shot PSNR</div>
+      <div><strong>403.36 <small>FPS</small></strong>Rendering speed</div>
+      <div><strong>26.808 <small>dB</small></strong>PSNR after 5,000 steps</div>
+    </div>
+    <p class="caption">Mip-NeRF 360 averages at 90% pruning. Rendering speed was measured before fine-tuning. <a href="assets/VanishGS.pdf#page=8" target="_blank" rel="noopener">Tables 2 and 3 ↗</a></p>
+  </section>
+
+  <section class="wrap section" id="method">
+    <div class="eyebrow">Method</div>
+    <div class="tour-heading">
+      <h2>Two paths to disappearance</h2>
+      <div class="tour-links">
+        <a href="assets/VanishGS-Overview.mp4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg> Video (MP4)</a>
+        <a href="assets/images/overview.jpg" target="_blank" rel="noopener">Paper figure <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div id="pipeline" role="region" aria-label="Animated VanishGS overview" hidden>
+      <div class="chapters" role="group" aria-label="Jump to a step">
+        <button><span>01</span> Rendering</button>
+        <button><span>02</span> Dual paths</button>
+        <button><span>03</span> Importance</button>
+        <button><span>04</span> Pruning</button>
+      </div>
+      <div class="stage">
+        <canvas id="process" width="1600" height="960" role="img" aria-label="A camera ray selects a Gaussian. Two disappearance costs determine its rank. The original and pruned chapel share one viewpoint, each beside a ten-Gaussian example."></canvas>
+        <div class="notes">
+          <div>
+            <div class="step-kicker">3DGS rendering</div>
+            <h3>From a ray to a pixel</h3>
+            <p>Project the Gaussians onto the image plane. Along each ray, blend their colors from front to back.</p>
+            <div class="equation" aria-label="Front-to-back alpha blending">
+              <math display="block"><mi>C</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mover><mi>c</mi><mo>~</mo></mover><mi>i</mi></msub><msub><mover><mi>α</mi><mo>~</mo></mover><mi>i</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></math>
+              <math display="block"><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∏</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow></munder><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover><mi>α</mi><mo>~</mo></mover><mi>j</mi></msub><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></math>
+            </div>
+            <small>How much would the image change if one Gaussian disappeared?</small>
+          </div>
+          <div hidden>
+            <div class="step-kicker">Dual-path importance</div>
+            <h3>One Gaussian, two tests</h3>
+            <div class="cost alpha">
+              <strong>Opacity dissolution</strong>
+              <p>Reduce opacity to zero. Keep shape and color fixed.</p>
+              <math display="block"><msub><mi>𝒟</mi><msub><mi>α</mi><mi>i</mi></msub></msub><mo>≈</mo><mfrac><msub><mi>H</mi><msubsup><mi>α</mi><mi>i</mi><mo>′</mo></msubsup></msub><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>α</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></math>
+            </div>
+            <div class="cost scale-cost">
+              <strong>Geometric collapse</strong>
+              <p>Shrink all three scales toward zero. Keep opacity fixed.</p>
+              <math display="block"><msub><mi>𝒟</mi><msub><mi>s</mi><mi>i</mi></msub></msub><mo>≈</mo><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><mo>{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo>}</mo></mrow></munder><msub><mi>H</mi><msubsup><mi>s</mi><mi>i</mi><mrow><mo>′</mo><mi>k</mi></mrow></msubsup></msub></math>
+            </div>
+          </div>
+          <div hidden>
+            <div class="step-kicker">Importance score</div>
+            <h3>Add the two costs</h3>
+            <p>Both paths estimate rendering distortion. Their sum measures how costly each Gaussian is to remove.</p>
+            <div class="equation">
+              <math display="block"><mi>D</mi><mo stretchy="false">(</mo><msub><mi>G</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub class="alpha"><mi>𝒟</mi><msub><mi>α</mi><mi>i</mi></msub></msub><mo>+</mo><msub class="scale-cost"><mi>𝒟</mi><msub><mi>s</mi><mi>i</mi></msub></msub></math>
+            </div>
+            <small>Rank the Gaussians by this score. The largest score sets the 100% reference.</small>
+          </div>
+          <div hidden>
+            <div class="step-kicker">Ranked pruning</div>
+            <h3>Remove the lowest scores</h3>
+            <p>Compare the chapel from the same camera before and after pruning. The ten colored Gaussians show the same pruning ratio at a smaller scale.</p>
+            <div class="budgets" role="group" aria-label="Fraction of the example to prune">
+              <button>30%</button><button>50%</button><button>70%</button><button aria-pressed="true">90%</button>
+            </div>
+            <div class="counts" aria-label="Chapel splats" aria-live="polite"><strong id="kept"></strong> kept <span>·</span> <strong id="removed"></strong> pruned</div>
+            <small>Choose a ratio to update both examples.</small>
+          </div>
+        </div>
+      </div>
+      <div class="deck">
+        <button class="toggle" aria-label="Play animation"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <button class="restart" aria-label="Replay from the beginning" title="Replay"><svg aria-hidden="true"><use href="#replay"/></svg></button>
+        <input class="scrub" type="range" aria-label="Animation position in seconds" min="0" max="24" step="0.01" value="0">
+        <output class="clock">0:00 / 0:24</output>
+        <select class="rate" aria-label="Animation speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+        <button class="enlarge" aria-label="Toggle animation fullscreen" title="Fullscreen"><svg aria-hidden="true"><use href="#icon-expand"/></svg></button>
+      </div>
+    </div>
+    <a class="figure" id="pipeline-fallback" href="assets/images/overview.jpg" target="_blank" rel="noopener"><img src="assets/images/overview.jpg" loading="lazy" alt="The pipeline from 3DGS rendering through opacity dissolution and geometric collapse to ranked pruning"></a>
+    <details class="tour-info">
+      <summary>How the example works</summary>
+      <p>The synthetic chapel contains 39,814 Gaussian splats. The ten colored Gaussians beside it form a separate example. We rank each set independently and apply the same pruning ratio to both. The chapel keeps the same camera, colors, scales and opacities before and after pruning.</p>
+      <p>For each of three orthographic views, one independent Rademacher projection of the rendered RGB image gives a gradient. Averaging the squared gradients estimates the diagonal Gauss–Newton terms <i>H</i> for opacity logits and log-scales.</p>
+      <p>The bars show the resulting costs relative to the largest combined score in this example. The pruning ratio sets the fraction removed. The full experiments use all training views and the pretrained 3DGS models.</p>
+    </details>
+    <div class="validation">
+      <div><h3>Do the scores predict real distortion?</h3>
+        <p>For each of 13 scenes, we removed 100 visible Gaussians one at a time and measured the image error. Combining both paths gave the strongest rank correlation in every scene.</p></div>
+      <div class="correlations">
+        <div>Opacity only <span><i style="width:90%"></i></span>0.900</div>
+        <div>Scale only <span><i style="width:89.9%"></i></span>0.899</div>
+        <div>Dual path <span><i style="width:94.8%"></i></span>0.948</div>
+        <small>Average Spearman correlation · <a href="assets/VanishGS.pdf#page=15" target="_blank" rel="noopener">Table A3 ↗</a></small>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="experiments">
+    <div class="eyebrow">Results</div><h2>Quality at matched pruning ratios</h2>
+    <p class="wide">At 90% pruning with 5,000 fine-tuning steps, VanishGS improves PSNR over the strongest baseline by <b>0.668 dB</b> on Mip-NeRF 360, <b>0.296 dB</b> on Tanks &amp; Temples and <b>0.289 dB</b> on Deep Blending.</p>
+    <div class="panel">
+      <div class="filters">
+        <label>Dataset<select id="dataset"><option>Mip-NeRF 360</option><option>Tanks &amp; Temples</option><option>Deep Blending</option></select></label>
+        <label>Evaluation<select id="mode"><option value="zero">Zero-shot</option><option value="tuned">5,000 steps</option></select></label>
+        <label>Pruned<select id="ratio"><option>30%</option><option>50%</option><option>70%</option><option selected>90%</option></select></label>
+      </div>
+      <table><caption class="sr">Quality by pruning method</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">PSNR <span>(dB)</span> ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="comparison" aria-live="polite"></p>
+    </div>
+    <p class="caption">Sorted by PSNR. <b>Bold</b> indicates the best reported value for each metric. <a href="assets/VanishGS.pdf#page=16" target="_blank" rel="noopener">Table A5 ↗</a> · <a href="assets/VanishGS.pdf#page=8" target="_blank" rel="noopener">Table 2 ↗</a></p>
+    <div class="gallery">
+      <div class="tools"><h3>Zero-shot comparisons</h3>
+        <select aria-label="Comparison figure">
+          <option value="visual_comparison.jpg">Figure 4 · 90% pruned</option>
+          <option value="room.jpg">Room · 90% pruned</option>
+          <option value="truck.jpg">Truck · 90% pruned</option>
+          <option value="pruning_quality.png">Quality curves</option>
+          <option value="ablation.png">Path ablation</option>
+        </select>
+      </div>
+      <a class="figure" href="assets/images/visual_comparison.jpg" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/visual_comparison.jpg" alt="Visual comparison after 90% pruning"><svg aria-hidden="true"><use href="#icon-expand"/></svg></a>
+      <p class="caption">Select a figure and open it at full resolution to inspect fine details.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="compression">
+    <div class="eyebrow">Compression</div><h2>Replacing the pruning step</h2>
+    <p class="wide">We kept the rest of each compression pipeline fixed. At 90% pruning on Mip-NeRF 360, replacing the pruning criterion raised PSNR by <b>0.972 dB</b> for LightGaussian and <b>1.027 dB</b> for MesonGS.</p>
+    <div class="gallery">
+      <div class="tools"><h3>Rate–distortion curves</h3>
+        <select aria-label="Compression pipeline"><option value="compression_lightgaussian.png">LightGaussian</option><option value="compression_mesongs.png">MesonGS</option></select>
+      </div>
+      <a class="figure" href="assets/images/compression_lightgaussian.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/images/compression_lightgaussian.png" alt="LightGaussian with and without VanishGS on three benchmarks"><svg aria-hidden="true"><use href="#icon-expand"/></svg></a>
+      <p class="caption">Model size vs. PSNR across the three benchmarks. <a href="assets/VanishGS.pdf#page=16" target="_blank" rel="noopener">Tables A6 and A7 ↗</a></p>
+    </div>
+  </section>
+
+  <section class="wrap section" id="cite">
+    <div class="eyebrow">Citation</div>
+    <div class="tools"><h2>Cite VanishGS</h2><div class="actions">
+      <a href="assets/VanishGS.bib" class="btn" download><svg aria-hidden="true"><use href="#download"/></svg> .bib</a>
+      <button class="btn primary" id="copy"><svg aria-hidden="true"><use href="#icon-copy"/></svg> <span aria-live="polite">Copy BibTeX</span></button>
+    </div></div>
+    <pre><code id="bib">@inproceedings{chen2027vanishgs,
+  title     = {{VanishGS}: Dual-Path Modeling of Primitive Disappearance for Pruning {3D Gaussian Splatting}},
+  author    = {Chen, Zhang and Yu, Mengting and Wan, Shuai and Yang, Fuzheng and Hou, Junhui},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</code></pre>
+  </section>
+</main>
+<footer class="wrap"><span>VanishGS <i>·</i> ICLR 2027</span><a href="#top">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+</body>
+</html>
