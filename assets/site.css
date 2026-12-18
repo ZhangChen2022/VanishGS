@@ -48,10 +48,11 @@ sup{color:#7eccff;font-size:.66em;line-height:0;margin-left:2px}
 .institutions{margin-top:10px;max-width:530px;column-gap:17px;row-gap:3px;font-size:14px;color:#acb8cd;letter-spacing:-.012em}
 .institutions sup{margin:0 3px 0 0;font-size:.77em}
 .actions{gap:13px}
-.identity .actions{margin-top:31px}
+.identity .actions{margin-top:31px;flex-wrap:wrap}
+.identity .btn{white-space:nowrap}
 .btn.primary{background:linear-gradient(113deg,#91ecff,#74bdff);color:#050e20;box-shadow:0 6px 32px #339ffc1d;border-color:transparent}
 .primary:hover{background:#b8efff;box-shadow:0 6px 32px #339ffc4d}
-.primary svg:nth-child(2){width:16px}
+.identity .btn svg:nth-child(2){width:16px}
 .sculpture{position:relative;height:100%}
 .sculpture:not(.live):before,#bicycle{position:absolute;top:48%;left:51%;width:130%;aspect-ratio:900/640;transform:translate(-50%,-50%);mix-blend-mode:screen;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 109%)}
 .sculpture:not(.live):before{content:"";background:url(bicycle.png) center/contain no-repeat}
@@ -172,6 +173,7 @@ footer a{gap:8px}
 @media(max-width:1180px){
   .wrap{width:91%}
   .intro{grid-template-columns:53% 47%}
+  .identity .btn{padding-inline:12px;gap:7px;font-size:14px}
   .institutions{font-size:13px}
   .authors{font-size:clamp(13px,1.3vw,15px);column-gap:1vw}
   .scenes{gap:11px}.scenes span{padding:10px;font-size:14px}
@@ -243,7 +245,7 @@ footer a{gap:8px}
   .institutions{font-size:12px;line-height:1.4;row-gap:4px;column-gap:9px}
   .identity .actions{margin-top:22px;gap:9px}
   .btn:not(.cite-link){padding:0 12px;min-height:44px;font-size:13px}
-  .primary svg:nth-child(2){display:none}
+  .identity .btn svg:nth-child(2){display:none}
   .sculpture{width:100%;margin-top:10px}
   #bike-controls{bottom:-19px}
   .scene-header{display:block;line-height:1.4;margin-bottom:14px}
@@ -277,6 +279,13 @@ footer a{gap:8px}
   .gallery{margin-top:30px}
   .gallery .tools{gap:12px}
   .gallery select{max-width:100%}
+}
+@media(max-width:440px){
+  .identity .actions{gap:6px}
+  .identity .btn:not(.cite-link){padding-inline:8px;gap:5px}
+}
+@media(max-width:370px){
+  .identity .btn svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
