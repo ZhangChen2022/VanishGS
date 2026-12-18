@@ -34,7 +34,7 @@ nav{height:72px;justify-content:space-between}
 #menu-button{display:none}
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse 34% 67% at 62% 55%,#0b264483,transparent),radial-gradient(ellipse 35% 75% at 85% 44%,#27175287,transparent),radial-gradient(ellipse 34% 70% at 17% 12%,#101a3575,transparent)}
 .intro{display:grid;grid-template-columns:51% 49%;align-items:center;position:relative;padding:clamp(56px,5.1vw,78px) 0 clamp(62px,5.6vw,94px)}
-.identity{position:relative;z-index:1;pointer-events:none}
+.identity{position:relative;z-index:1;pointer-events:none;container-type:inline-size}
 .identity>*{pointer-events:auto;width:fit-content}
 .venue{color:#8edaff;font-weight:700;letter-spacing:.105em;font-size:16px;gap:5px;line-height:1}
 .laurel{width:23px;height:27px;fill:currentColor;stroke:none}
@@ -48,11 +48,24 @@ sup{color:#7eccff;font-size:.66em;line-height:0;margin-left:2px}
 .institutions{margin-top:10px;max-width:530px;column-gap:17px;row-gap:3px;font-size:14px;color:#acb8cd;letter-spacing:-.012em}
 .institutions sup{margin:0 3px 0 0;font-size:.77em}
 .actions{gap:13px}
-.identity .actions{margin-top:31px;flex-wrap:wrap}
-.identity .btn{white-space:nowrap}
+.identity .actions{margin-top:31px;display:grid;grid-template-columns:repeat(4,auto);justify-content:stretch;width:min(100%,650px);gap:12px}
+.identity .actions .btn{white-space:nowrap;padding-inline:10px;gap:8px}
+#watch-video{color:#a1e6ff;border-color:#73d8ff80;background:#11365770}
+#watch-video:hover{background:#19436a;border-color:var(--blue);color:white}
 .btn.primary{background:linear-gradient(113deg,#91ecff,#74bdff);color:#050e20;box-shadow:0 6px 32px #339ffc1d;border-color:transparent}
 .primary:hover{background:#b8efff;box-shadow:0 6px 32px #339ffc4d}
 .identity .btn svg:nth-child(2){width:16px}
+@container (max-width:610px){
+  .identity .actions{gap:8px}
+  .identity .actions .btn{font-size:14px;padding-inline:7px;gap:6px}
+  .identity .btn svg:nth-child(2){display:none}
+}
+@container (max-width:485px){
+  .identity .actions{grid-template-columns:repeat(2,minmax(0,1fr));max-width:410px;gap:10px}
+}
+@container (max-width:345px){
+  .identity .actions .btn{font-size:13px;padding-inline:3px;gap:4px}
+}
 .sculpture{position:relative;height:100%}
 .sculpture:not(.live):before,#bicycle{position:absolute;top:48%;left:51%;width:130%;aspect-ratio:900/640;transform:translate(-50%,-50%);mix-blend-mode:screen;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 109%)}
 .sculpture:not(.live):before{content:"";background:url(bicycle.png) center/contain no-repeat}
@@ -66,6 +79,17 @@ sup{color:#7eccff;font-size:.66em;line-height:0;margin-left:2px}
 #bike-controls button svg{width:14px}
 #bike-controls #vanish{display:flex;width:auto;padding:0 12px;border-radius:18px;gap:7px;color:#b9dcff;border-color:#70caff59}
 #bike-controls #vanish:hover,.cite-link.active{border-color:#8fdafa;color:white;background:#24304b}
+
+/* Project film */
+html:has(#project-video[open]){overflow:hidden}
+#project-video{width:min(1120px,94vw,calc((100dvh - 84px)*16/9));padding:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);color:var(--white);box-shadow:0 24px 90px #0009}
+#project-video::backdrop{background:#020611da;backdrop-filter:blur(8px)}
+.video-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 20px}
+#video-title{font-size:19px;letter-spacing:-.035em}
+#video-title span{margin-left:8px;color:var(--blue);font-size:12px;letter-spacing:.09em}
+.video-bar button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);font-size:18px}
+.video-bar button:hover{background:#ffffff12;color:white}
+#project-video video{aspect-ratio:16/9;background:black}
 
 /* Synchronized viewer */
 #demo{padding:13px 0 86px}
@@ -173,7 +197,6 @@ footer a{gap:8px}
 @media(max-width:1180px){
   .wrap{width:91%}
   .intro{grid-template-columns:53% 47%}
-  .identity .btn{padding-inline:12px;gap:7px;font-size:14px}
   .institutions{font-size:13px}
   .authors{font-size:clamp(13px,1.3vw,15px);column-gap:1vw}
   .scenes{gap:11px}.scenes span{padding:10px;font-size:14px}
@@ -243,9 +266,8 @@ footer a{gap:8px}
   .subtitle{font-size:clamp(19px,5vw,23px);margin-top:13px;line-height:1.3}
   .authors{font-size:14px;row-gap:2px;margin-top:19px;column-gap:12px}
   .institutions{font-size:12px;line-height:1.4;row-gap:4px;column-gap:9px}
-  .identity .actions{margin-top:22px;gap:9px}
+  .identity .actions{margin-top:22px}
   .btn:not(.cite-link){padding:0 12px;min-height:44px;font-size:13px}
-  .identity .btn svg:nth-child(2){display:none}
   .sculpture{width:100%;margin-top:10px}
   #bike-controls{bottom:-19px}
   .scene-header{display:block;line-height:1.4;margin-bottom:14px}
@@ -279,13 +301,6 @@ footer a{gap:8px}
   .gallery{margin-top:30px}
   .gallery .tools{gap:12px}
   .gallery select{max-width:100%}
-}
-@media(max-width:440px){
-  .identity .actions{gap:6px}
-  .identity .btn:not(.cite-link){padding-inline:8px;gap:5px}
-}
-@media(max-width:370px){
-  .identity .btn svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

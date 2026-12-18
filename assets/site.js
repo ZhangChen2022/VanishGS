@@ -111,6 +111,28 @@
     reset = setTimeout(() => { label.textContent = 'Copy BibTeX'; }, 2500);
   };
 
+  // Keep the MP4 link usable without JS and fetch the film only on demand.
+  const watch = $('#watch-video'), film = $('#project-video');
+  if (film?.showModal) {
+    const player = film.querySelector('video');
+    watch.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.showModal();
+      sync();
+      player.src = watch.href;
+      player.play().catch(() => {}); // Native controls remain available if playback is blocked.
+    };
+    film.querySelector('button').onclick = () => film.close();
+    film.onclick = event => { if (event.target === film) film.close(); };
+    film.onclose = () => {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      sync();
+    };
+  }
+
   // Only the visible pair is loaded. Both streams share one clock and wait for one another.
   const viewer = $('#viewer'), screen = $('.screen');
   const videos = $$('.screen video'), [ours,other] = videos;
@@ -137,7 +159,7 @@
     videos.forEach(v=>v.pause());
   }
   function sync(){
-    const play = requested && visible && !document.hidden && !failed;
+    const play = requested && visible && !document.hidden && !failed && !film?.open;
     const ready = videos.every(v=>v.readyState>=3);
     status.textContent = failed ? 'Video unavailable. Select a scene to retry.' :
       (loaded && !ready ? 'Loading views…' : '');

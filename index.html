@@ -65,7 +65,8 @@
         </div>
         <div class="actions">
           <a class="btn primary" href="assets/VanishGS.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#file"/></svg> Read paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="btn" href="#demo"><svg aria-hidden="true"><use href="#play"/></svg> Interactive demo</a>
+          <a class="btn" id="watch-video" href="VanishGS-ICLR2027.mp4" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="project-video"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><use href="#play" x="5" y="5" width="14" height="14"/></svg> Watch video</a>
+          <a class="btn" href="#demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg> Interactive demo</a>
           <a class="btn" href="https://github.com/ZhangChen2022/VanishGS-code" target="_blank" rel="noopener" aria-label="Code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Code <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -80,6 +81,14 @@
       </div>
     </div>
   </div>
+
+  <dialog id="project-video" aria-labelledby="video-title">
+    <div class="video-bar">
+      <h2 id="video-title">VanishGS <span>ICLR 2027</span></h2>
+      <button type="button" aria-label="Close video" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <video controls playsinline preload="none" aria-label="VanishGS project video"></video>
+  </dialog>
 
   <section id="demo" class="wrap">
     <div class="scene-header">
